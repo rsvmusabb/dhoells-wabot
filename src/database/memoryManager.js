@@ -68,8 +68,8 @@ function loadMemory() {
       if (Array.isArray(parsed.dreamJournal)) memoryStore.dreamJournal = parsed.dreamJournal;
 
       // Migrasi data lama jika ada schema berbeda
-      const ownerNum = String(config.ownerNumber || "6285975216127").replace(/[^0-9]/g, "");
-      const ownerLid = String(config.ownerLid || "143362233520260").replace(/[^0-9]/g, "");
+      const ownerNum = String(config.ownerNumber || "").replace(/[^0-9]/g, "");
+      const ownerLid = String(config.ownerLid || "").replace(/[^0-9]/g, "");
 
       // Jika ada profil terpisah untuk LID owner, gabungkan ke ownerNum
       if (memoryStore.userProfiles[ownerLid] && ownerLid !== ownerNum) {

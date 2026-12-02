@@ -4,7 +4,7 @@ const { formatWhatsAppText: f, splitWhatsAppMessage: split } = require("./waForm
 // 1. Angka Rp + angka besar, koma/titik akhir kalimat tetap ke-format
 assert.equal(f("Harganya Rp 250000, dan total 1500000."), "Harganya Rp 250.000, dan total 1.500.000.");
 // Desimal / versi / IP / tanggal / jam TIDAK diubah
-assert.equal(f("Nilai 1234,5 dan versi 10.0.26300 IP 100.87.181.9 tanggal 2026-11-09 jam 07:30"), "Nilai 1234,5 dan versi 10.0.26300 IP 100.87.181.9 tanggal 2026-11-09 jam 07:30");
+assert.equal(f("Nilai 1234,5 dan versi 10.0.26300 IP 192.0.2.1 tanggal 2026-11-09 jam 07:30"), "Nilai 1234,5 dan versi 10.0.26300 IP 192.0.2.1 tanggal 2026-11-09 jam 07:30");
 // 2. Bold markdown -> WA native, heading -> *...*
 assert.equal(f("**Tugas** penting\n## Jadwal Kuliah"), "*Tugas* penting\n\n*Jadwal Kuliah*");
 // 3. LaTeX
@@ -39,7 +39,7 @@ const chunks = split(long);
 assert.ok(chunks.length > 1, "harus ter-split");
 assert.ok(chunks.every((c) => c.length <= 3800), "chunk kepanjangan: " + chunks.map((c) => c.length));
 // 9b. Nomor HP jangan diformat (harus bisa di-copy utuh)
-assert.equal(f("Nomor: 6281234567890 dan 085975216127"), "Nomor: 6281234567890 dan 085975216127");
+assert.equal(f("Nomor: 6281234567890 dan 081234567890"), "Nomor: 6281234567890 dan 081234567890");
 // 9c. Judul tebal setelah tabel JANGAN ditelan jadi sel tabel
 const afterTable = f("| a | b |\n|---|---|\n| 1 | 2 |\n\n**Kode COBOL**\n```cobol\nX.\n```");
 assert.ok(afterTable.includes("*Kode COBOL*"), afterTable);

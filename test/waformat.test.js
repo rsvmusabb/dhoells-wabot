@@ -7,8 +7,8 @@ const { formatWhatsAppText: f, splitWhatsAppMessage, MAX_WA_LEN } = require('../
 test('angka Rp diformat, angka di tanggal dan versi tidak diubah', () => {
     assert.equal(f('Harganya Rp 250000, dan total 1500000.'), 'Harganya Rp 250.000, dan total 1.500.000.');
     assert.equal(
-        f('Nilai 1234,5 dan versi 10.0.26300 IP 100.87.181.9 tanggal 2026-11-09 jam 07:30'),
-        'Nilai 1234,5 dan versi 10.0.26300 IP 100.87.181.9 tanggal 2026-11-09 jam 07:30'
+        f('Nilai 1234,5 dan versi 10.0.26300 IP 192.0.2.1 tanggal 2026-11-09 jam 07:30'),
+        'Nilai 1234,5 dan versi 10.0.26300 IP 192.0.2.1 tanggal 2026-11-09 jam 07:30'
     );
 });
 

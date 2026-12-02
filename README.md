@@ -8,7 +8,7 @@ WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Co
 ---
 
 ## 📱 Konfigurasi Bot
-- **Nomor Bot:** `0895322998302` (`62895322998302`)
+- **Nomor Bot:** `0895xxxxxxxx` (diatur di env `BOTWA_BOT_NUMBER`)
 - **Prefix:** `.` (titik)
 - **Shortcut Menu:** Cukup ketik `.` (titik saja) atau `.menu`
 
@@ -43,7 +43,7 @@ WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Co
    ```text
    KODE: >>> ABCD-1234 <<<
    ```
-4. Buka WhatsApp di HP Anda (`0895322998302`):
+4. Buka WhatsApp di HP Anda (nomor bot):
    - Masuk ke **Setelan / Settings** > **Perangkat Tertaut (Linked Devices)**.
    - Tekan **Tautkan Perangkat (Link a Device)**.
    - Pilih opsi **"Tautkan dengan nomor telepon saja" (Link with phone number instead)**.

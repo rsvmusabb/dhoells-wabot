@@ -100,7 +100,7 @@ function toSub(s) {
 // ---------------------------------------------------------------- angka
 // Sama seperti _NUMBER_RE di format_text.py: hanya tolak koma/titik
 // yang DIIKUTI digit (desimal), jadi "Rp 250000," dan "1500000."
-// tetap terformat, sedangkan 1234,5 / 10.0.26300 / 100.87.181.9
+// tetap terformat, sedangkan 1234,5 / 10.0.26300 / 192.0.2.1
 // / 2026-11-09 / 07:30 aman.
 const NUMBER_RE = /(?<![\d.,/:\-])(\d{4,})(?!\d)(?!\.\d)(?!,[0-9])(?!-\d)/g;
 

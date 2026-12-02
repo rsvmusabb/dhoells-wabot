@@ -41,8 +41,8 @@ const { getPhoneNumberFromLid, cleanJid } = require("../utils/jidHelper");
 function normalizeUserId(id) {
   if (!id) return "";
   const cleaned = String(id).replace(/[^0-9]/g, "");
-  const knownOwnerLid = String(config.ownerLid || "143362233520260").replace(/[^0-9]/g, "");
-  const ownerNum = String(config.ownerNumber || "6285975216127").replace(/[^0-9]/g, "");
+  const knownOwnerLid = String(config.ownerLid || "").replace(/[^0-9]/g, "");
+  const ownerNum = String(config.ownerNumber || "").replace(/[^0-9]/g, "");
 
   if (cleaned === knownOwnerLid || cleanJid(String(id)).startsWith(knownOwnerLid)) {
     return ownerNum;

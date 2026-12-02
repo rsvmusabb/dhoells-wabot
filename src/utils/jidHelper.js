@@ -38,8 +38,8 @@ function isLikelyLidNumber(num) {
 
 /**
  * Membersihkan JID dari suffix multi-device seperti :1, :2, dsb.
- * Contoh: 6285975216127:2@s.whatsapp.net -> 6285975216127@s.whatsapp.net
- * Contoh: 143362233520260:1@lid -> 143362233520260@lid
+ * Contoh: 6281234567890:2@s.whatsapp.net -> 6281234567890@s.whatsapp.net
+ * Contoh: 123456789012345:1@lid -> 123456789012345@lid
  */
 function cleanJid(jid) {
   if (!jid || typeof jid !== "string") return "";
@@ -130,7 +130,7 @@ function resolveSenderInfo({ m, from, groupMetadata, sock }) {
   const senderIsLid = isLid(rawSender) || isLid(cleanSender) || isLikelyLidNumber(rawNumber);
 
   // Identitas owner: SATU-SATUNYA sumber kebenaran adalah ownerGate.
-  // Owner = nomor Musa (6285975216127) atau LID-nya. Titik.
+  // Owner = nomor owner (env) atau LID-nya. Titik.
   const primaryOwnerNum = OWNER_NUMBER;
   const knownOwnerLid = OWNER_LID;
 
@@ -195,7 +195,7 @@ function resolveSenderInfo({ m, from, groupMetadata, sock }) {
   // di PC owner akan lolos sebagai owner).
   const isFromMe = Boolean(m.key && m.key.fromMe);
   if (isFromMe) {
-    const botNum = formatPhoneNumber(config.botNumber || "62895322998302");
+    const botNum = formatPhoneNumber(config.botNumber || "");
     resolvedNumber = botNum;
     resolvedSenderJid = `${botNum}@s.whatsapp.net`;
   }
@@ -318,7 +318,7 @@ function cleanGroupParticipants(participants, botJid) {
     // Jangan kirim ke bot itu sendiri
     if (cleaned === cleanBot) continue;
     if (botNumber && num === botNumber) continue;
-    if (num === "62895322998302" || num === "0895322998302") continue;
+    if (botNumber && (num === botNumber || num === "0" + botNumber.replace(/^62/, ""))) continue;
 
     // Pastikan berformat @s.whatsapp.net jika nomor telepon
     let targetJid = cleaned;

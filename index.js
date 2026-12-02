@@ -147,7 +147,7 @@ async function startBot() {
     let phoneNumber = config.botNumber;
 
     if (!phoneNumber) {
-      console.log("Masukkan nomor WhatsApp bot (contoh: 0895322998302):");
+      console.log("Masukkan nomor WhatsApp bot (contoh: 0895xxxxxxxx):");
       const input = await question("> ");
       phoneNumber = formatPhoneNumber(input);
     } else {

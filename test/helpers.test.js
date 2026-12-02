@@ -1,4 +1,9 @@
 // Unit test: helper murni live-vps, tanpa socket WhatsApp.
+// Fixture: nomor/LID contoh untuk test, BUKAN nomor asli.
+// Env disetel SEBELUM require karena ownerGate/config baca env saat dimuat.
+process.env.BOTWA_OWNER_NUMBER = '6281234567890';
+process.env.BOTWA_OWNER_LID = '123456789012345';
+process.env.BOTWA_BOT_NUMBER = '6281234567890';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
@@ -12,22 +17,22 @@ const { parseMatkulTime, getScheduleAnalysisForDay } = require('../src/utils/sch
 const { formatUptime, getFormattedTime } = require('../src/utils/timeHelper');
 
 test('ownerGate hanya mengakui nomor dan LID owner', () => {
-    assert.equal(OWNER_NUMBER, '6285975216127');
-    assert.equal(normalizePhoneNumber('085975216127'), '6285975216127');
-    assert.equal(normalizePhoneNumber('6285975216127'), '6285975216127');
-    assert.equal(isOwnerNumber('6285975216127'), true);
-    assert.equal(isOwnerNumber('143362233520260'), true);
-    assert.equal(isOwnerNumber('628123456789'), false);
+    assert.equal(OWNER_NUMBER, '6281234567890');
+    assert.equal(normalizePhoneNumber('081234567890'), '6281234567890');
+    assert.equal(normalizePhoneNumber('6281234567890'), '6281234567890');
+    assert.equal(isOwnerNumber('6281234567890'), true);
+    assert.equal(isOwnerNumber('123456789012345'), true);
+    assert.equal(isOwnerNumber('628999999999'), false);
     assert.equal(isOwnerNumber(null), false);
-    assert.equal(isOwnerIdentity({ resolvedNumber: '6285975216127' }), true);
-    assert.equal(isOwnerIdentity({ resolvedNumber: '628123456789' }), false);
+    assert.equal(isOwnerIdentity({ resolvedNumber: '6281234567890' }), true);
+    assert.equal(isOwnerIdentity({ resolvedNumber: '628999999999' }), false);
     assert.equal(isReservedIdentityName('Musa'), true);
     assert.equal(isReservedIdentityName('Musafir'), false);
 });
 
 test('jidHelper memformat nomor dan JID', () => {
-    assert.equal(formatPhoneNumber('085975216127'), '6285975216127');
-    assert.equal(phoneToJid('085975216127'), '6285975216127@s.whatsapp.net');
+    assert.equal(formatPhoneNumber('081234567890'), '6281234567890');
+    assert.equal(phoneToJid('081234567890'), '6281234567890@s.whatsapp.net');
     assert.equal(phoneToJid(''), '');
     assert.equal(isGroupJid('123@g.us'), true);
     assert.equal(isGroupJid('123@s.whatsapp.net'), false);

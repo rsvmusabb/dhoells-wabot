@@ -55,8 +55,8 @@ async function sendSecurePasswordResponse(context) {
   }
 
   let targetPrivateJid = "";
-  const knownOwnerLid = String(config.ownerLid || "143362233520260").replace(/[^0-9]/g, "");
-  const ownerNum = String(config.ownerNumber || "6285975216127").replace(/[^0-9]/g, "");
+  const knownOwnerLid = String(config.ownerLid || "").replace(/[^0-9]/g, "");
+  const ownerNum = String(config.ownerNumber || "").replace(/[^0-9]/g, "");
   const isOwnerVerified = Boolean(
     isOwner ||
     senderNumber === ownerNum ||
