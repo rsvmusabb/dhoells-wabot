@@ -1,16 +1,20 @@
-// Smoke test: config bisa dimuat dan package.json konsisten.
+// Smoke test: config live-vps bisa dimuat dan package.json konsisten.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { BOT_CONFIG } = require('../config');
+const config = require('../config');
 
-test('config memuat BOT_CONFIG dengan nilai yang diharapkan', () => {
-    assert.equal(typeof BOT_CONFIG.TEMP_DIR, 'string');
-    assert.ok(BOT_CONFIG.TEMP_DIR.length > 0);
-    assert.ok(Array.isArray(BOT_CONFIG.GEMINI_API_KEYS));
-    assert.ok(BOT_CONFIG.GEMINI_API_KEYS.length > 0);
-    assert.equal(typeof BOT_CONFIG.DAILY_COOLDOWN, 'number');
+test('config memuat nilai live-vps yang diharapkan', () => {
+    assert.equal(config.botName, 'CLARYN');
+    assert.equal(config.prefix, '.');
+    assert.equal(config.timezone, 'Asia/Jakarta');
+    assert.equal(typeof config.botNumber, 'string');
+    assert.ok(config.botNumber.startsWith('62'));
+    assert.equal(typeof config.ownerNumber, 'string');
+    assert.ok(Array.isArray(config.ai.providers));
+    assert.ok(config.ai.providers.length > 0);
+    assert.equal(typeof config.ai.model, 'string');
 });
 
 test('package.json punya script test dan engines Node >= 22', () => {
