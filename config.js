@@ -28,7 +28,7 @@ module.exports = {
         id: "agnes-direct",
         name: "Agnes Direct 3.0 Flash (Cadangan)",
         baseUrl: "https://apihub.agnes-ai.com/v1",
-        apiKey: require("fs").readFileSync("/home/agentuser/.agnes-key", "utf8").trim(), // token akun raka.sudrajat22-agnes, file mode 600
+        apiKey: process.env.AGNES_API_KEY || (require("fs").existsSync("/home/agentuser/.agnes-key") ? require("fs").readFileSync("/home/agentuser/.agnes-key", "utf8").trim() : ""), // token akun raka.sudrajat22-agnes, file mode 600
         model: "agnes-3.0-flash",
         isActive: true // cadangan kalau GLM langsung gagal (mis. kuota siang habis / 1113)
       },
