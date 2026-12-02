@@ -1,5 +1,8 @@
 # 🚀 Nexus WhatsApp Bot (Overpowered & Ultra Fast)
 
+[![CI](https://github.com/rsvmusabb/dhoells-wabot/actions/workflows/ci.yml/badge.svg)](https://github.com/rsvmusabb/dhoells-wabot/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Code** (tanpa perlu scan QR dari kamera), arsitektur modular, dan integrasi jadwal perkuliahan lengkap untuk kelas **2IA13**, **2IA14**, dan **2IA15** (Semester Ganjil PTA 2026/2027).
 
 ---
