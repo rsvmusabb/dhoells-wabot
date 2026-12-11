@@ -1,9 +1,18 @@
+<p align="center">
+  <img src="assets/logo.png" width="180" alt="Logo CLARYN, gelembung chat hijau dengan wajah robot">
+</p>
+
 # 🚀 Nexus WhatsApp Bot (Overpowered & Ultra Fast)
 
 [![CI](https://github.com/rsvmusabb/dhoells-wabot/actions/workflows/ci.yml/badge.svg)](https://github.com/rsvmusabb/dhoells-wabot/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Release](https://img.shields.io/github/v/release/rsvmusabb/dhoells-wabot)](https://github.com/rsvmusabb/dhoells-wabot/releases)
+[![License: MIT](https://img.shields.io/github/license/rsvmusabb/dhoells-wabot)](https://opensource.org/licenses/MIT)
+[![Stars](https://img.shields.io/github/stars/rsvmusabb/dhoells-wabot)](https://github.com/rsvmusabb/dhoells-wabot/stargazers)
+[![Forks](https://img.shields.io/github/forks/rsvmusabb/dhoells-wabot)](https://github.com/rsvmusabb/dhoells-wabot/network/members)
 
 WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Code** (tanpa perlu scan QR dari kamera), arsitektur modular, dan integrasi jadwal perkuliahan lengkap untuk kelas **2IA13**, **2IA14**, dan **2IA15** (Semester Ganjil PTA 2026/2027).
+
+Bot ini bernama **CLARYN**. Di balik menu titik ada 40 perintah modular: jadwal kuliah, AI Gemini yang bisa membaca gambar dan membalas voice note, ekonomi koin dan permainan RPG, pembuat stiker, tempmail, sampai downloader media. Datanya tersimpan rapi di SQLite WAL, jadi bot tetap gesit walau dipakai ramai ramai di grup.
 
 ---
 
@@ -17,15 +26,20 @@ WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Co
 ## ⚡ Fitur Unggulan
 1. **Pairing Code WhatsApp Otomatis**
    - Tidak perlu repot scan QR code menggunakan kamera HP lain.
-   - Bot otomatis merequest 8-digit Pairing Code langsung di terminal console.
-2. **Multi-Class Schedule Engine**
+   - Bot otomatis merequest Pairing Code 8 digit langsung di terminal console.
+2. **Mesin Jadwal Multi Kelas**
    - Database lengkap perkuliahan **2IA13**, **2IA14**, dan **2IA15**.
    - Mendukung filter hari: `.jadwal 2ia13 senin`, `.jadwal 2ia14 rabu`, dll.
    - Filter cerdas berbasis waktu: `.jadwal 2ia13 hari ini`, `.jadwal 2ia15 besok`.
    - Konversi shift jam perkuliahan Gunadarma (Shift 1 s/d 10).
 3. **Sistem Performa & Monitoring**
-   - Response speed check (`.ping`), RAM usage, platform system info.
-   - Auto-reconnect jika koneksi internet terputus secara tidak terduga.
+   - Cek kecepatan respons (`.ping`), pemakaian RAM, dan info sistem.
+   - Sambung ulang otomatis jika koneksi internet terputus secara tidak terduga.
+4. **AI, Suara, dan Permainan**
+   - AI Gemini multimodal: baca gambar, edit gambar, dan jawab chat dengan konteks.
+   - Voice note dan neural TTS untuk balasan suara.
+   - Ekonomi koin dan permainan RPG: dadu, slot, rolet, kasino, UNO, dan suit.
+   - Pembuat stiker, stiker bergerak, stiker suara, dan tempmail.
 
 ---
 
@@ -45,7 +59,7 @@ WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Co
    ```bash
    npm start
    ```
-4. Terminal akan menampilkan **Pairing Code** 8-digit:
+4. Terminal akan menampilkan **Pairing Code** 8 digit:
    ```text
    KODE: >>> ABCD-1234 <<<
    ```
@@ -65,17 +79,17 @@ WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Co
 | `.` atau `.menu` | Menampilkan menu interaktif utama |
 | `.jadwal` | Menampilkan panduan dan pilihan kelas |
 | `.jadwal sekarang` / `.sekarang` | Menampilkan mata kuliah yang sedang berlangsung jam ini & matkul berikutnya |
-| `.notif` | Status auto-notifikasi (Auto ON di semua grup: H-30m, H-15m, & saat mulai kuliah) |
+| `.notif` | Status notifikasi otomatis (Auto ON di semua grup: 30 menit dan 15 menit sebelum kuliah, & saat mulai kuliah) |
 | `.notif kelas <kelas>` | Menyetel fokus kelas khusus untuk grup tersebut (contoh: `.notif kelas 2ia13`) |
 | `.notif off` | Membisukan notifikasi otomatis di grup tersebut |
-| `.jadwal bigdata` | Detail status mingguan Moda Hands-On (DGX A-100) vs Self Study (V-Class) |
+| `.jadwal bigdata` | Detail status mingguan Moda Hands On (DGX A100) vs Self Study (V-Class) |
 | `.jadwal 2ia13` | Menampilkan jadwal lengkap kelas 2IA13 |
 | `.jadwal 2ia14` | Menampilkan jadwal lengkap kelas 2IA14 |
 | `.jadwal 2ia15` | Menampilkan jadwal lengkap kelas 2IA15 |
 | `.jadwal <kelas> <hari>` | Filter jadwal hari tertentu (contoh: `.jadwal 2ia13 senin`) |
 | `.jadwal <kelas> hari ini` | Filter otomatis jadwal matkul hari ini |
 | `.jadwal <kelas> besok` | Filter otomatis jadwal matkul besok |
-| `.jadwal jam` | Menampilkan tabel konversi jam shift kuliah (1 - 10) |
+| `.jadwal jam` | Menampilkan tabel konversi jam shift kuliah (1 sampai 10) |
 | `.link` / `.links` | Menampilkan kumpulan link resmi website Gunadarma & grup WA |
 | `.link grup` | Link undangan bergabung ke grup WhatsApp |
 | `.tempmail` | Buat email baru + password super kuat / cek status aktif |
@@ -84,7 +98,7 @@ WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Co
 | `.tempmail inbox` | Cek pesan & kode OTP masuk di kotak masuk |
 | `.tempmail read <nomor/id>` | Baca detail isi pesan & OTP (contoh: `.tempmail read 1`) |
 | `.tempmail delete` | Hapus sesi email sementara aktif |
-| `.pw [panjang]` / `.password` | Generator password super kuat CSPRNG (12-64 karakter) |
+| `.pw [panjang]` / `.password` | Generator password super kuat CSPRNG (12 sampai 64 karakter) |
 | `.tagall <pesan>` | *(Khusus Grup)* Mention seluruh anggota grup dengan pesan pengumuman |
 | `.infogrup` | *(Khusus Grup)* Menampilkan detail anggota, admin, & status bot |
 | `.lagu` / `.play` | Memutar lagu tema Claryn (`yapping.mp3`) |
