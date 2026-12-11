@@ -4,17 +4,23 @@
 
 # 🚀 Nexus WhatsApp Bot (Overpowered & Ultra Fast)
 
-[![CI](https://github.com/rsvmusabb/dhoells-wabot/actions/workflows/ci.yml/badge.svg)](https://github.com/rsvmusabb/dhoells-wabot/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/rsvmusabb/dhoells-wabot)](https://github.com/rsvmusabb/dhoells-wabot/releases)
-[![License: MIT](https://img.shields.io/github/license/rsvmusabb/dhoells-wabot)](https://opensource.org/licenses/MIT)
-[![Stars](https://img.shields.io/github/stars/rsvmusabb/dhoells-wabot)](https://github.com/rsvmusabb/dhoells-wabot/stargazers)
-[![Forks](https://img.shields.io/github/forks/rsvmusabb/dhoells-wabot)](https://github.com/rsvmusabb/dhoells-wabot/network/members)
+<p align="center">
+  <a href="https://github.com/rsvmusabb/dhoells-wabot/actions/workflows/ci.yml"><img src="https://github.com/rsvmusabb/dhoells-wabot/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E" alt="JavaScript">
+  <img src="https://img.shields.io/github/v/release/rsvmusabb/dhoells-wabot" alt="Release">
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome">
+  <img src="https://img.shields.io/github/last-commit/rsvmusabb/dhoells-wabot" alt="Last commit">
+  <img src="https://img.shields.io/github/repo-size/rsvmusabb/dhoells-wabot" alt="Repo size">
+  <img src="https://img.shields.io/github/license/rsvmusabb/dhoells-wabot" alt="Lisensi MIT">
+</p>
+
+<p align="center"><i>Pairing code · Gemini Vision multimodal · Neural TTS · RPG dan ekonomi koin · 40 perintah · Jadwal kuliah Gunadarma</i></p>
+
+<p align="center"><img src="https://skillicons.dev/icons?i=js,nodejs,sqlite,github,md" alt="Tech"></p>
 
 WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Code** (tanpa perlu scan QR dari kamera), arsitektur modular, dan integrasi jadwal perkuliahan lengkap untuk kelas **2IA13**, **2IA14**, dan **2IA15** (Semester Ganjil PTA 2026/2027).
 
 Bot ini bernama **CLARYN**. Di balik menu titik ada 40 perintah modular: jadwal kuliah, AI Gemini yang bisa membaca gambar dan membalas voice note, ekonomi koin dan permainan RPG, pembuat stiker, tempmail, sampai downloader media. Datanya tersimpan rapi di SQLite WAL, jadi bot tetap gesit walau dipakai ramai ramai di grup.
-
----
 
 ## 📱 Konfigurasi Bot
 - **Nomor Bot:** `0895xxxxxxxx` (diatur di env `BOTWA_BOT_NUMBER`)
