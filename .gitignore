@@ -28,3 +28,10 @@ assets/*.mp3
 assets/*.opus
 logs/
 .cache/
+
+# Konfigurasi lokal dan rahasia (jangan pernah commit)
+# config.js di repo adalah templat placeholder; nilai asli hanya lewat environment di mesin bot
+*.bak-*
+*-session-bak-*/
+*.session
+patches/
