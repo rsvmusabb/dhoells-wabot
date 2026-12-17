@@ -584,6 +584,40 @@ ${config.footer}
       }
     }
 
+    // 8 Des 2026 (perintah Mas 06:13, .claryn PUBLIK + anti-jailbreak/anti-celah):
+    // SEMUA chat yang sampai ke perintah ini (chat owner PC + .claryn siapa pun,
+    // grup/PC) dijawab LANGSUNG oleh Muse sebagai CLARYN lewat antrean
+    // chat-requests (kind 'claryn'). Karena publik, worker WAJIB anti-jailbreak
+    // + anti-celah (skill botwatsap-claryn-langsung + body cron palee-chat-worker).
+    // .palee tetap kind 'palee' (owner saja). Media tetap Agnes.
+    // Media (gambar/dokumen) tetap Agnes karena worker hanya terima teks.
+    // Enqueue gagal -> fallback Agnes.
+    if (!mediaPayload) {
+      try {
+        const { enqueue } = require("../utils/chatQueue");
+        const res = enqueue({
+          from,
+          text: prompt,
+          senderNumber,
+          senderName,
+          isOwner,
+          isGroup,
+          groupName: groupName || "",
+          kind: "claryn",
+        });
+        if (res.ok) {
+          console.log(`[PALEE-QUEUE] chat owner PC -> antrean (${res.id})`);
+          await sock.sendMessage(from, {
+            text: "\uD83D\uDCAD Oke kak, Claryn yang jawab langsung ya, tunggu sebentar (~30-60 detik).",
+          }, { quoted: m });
+          return;
+        }
+        console.log(`[PALEE-QUEUE] enqueue gagal (${res.reason}), fallback Agnes`);
+      } catch (e) {
+        console.log("[PALEE-QUEUE] error, fallback Agnes:", e.message);
+      }
+    }
+
     // Tampilkan efek reaksi instan & sedang mengetik (typing indicator like-human)
     try {
       await sock.sendPresenceUpdate("composing", from);

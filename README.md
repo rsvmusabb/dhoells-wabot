@@ -134,3 +134,8 @@ c:\BOTWATSAP\
 │       └── timeHelper.js   # Helper waktu WIB & format tanggal
 └── session\                # Kredensial autentikasi WhatsApp (auto-generate)
 ```
+
+
+## Keamanan
+
+Jangan commit config.js asli, sesi WhatsApp, atau kunci API ke repo ini. config.js di repo hanya templat placeholder; nilai asli dan kunci layanan dibaca dari environment di mesin bot. Lihat SECURITY.md untuk panduan lengkap dan cara melaporkan kerentanan.

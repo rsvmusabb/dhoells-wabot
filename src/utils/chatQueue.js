@@ -1,5 +1,6 @@
 'use strict';
-// Helper antrean chat Palee (.palee).
+// Helper antrean chat langsung: kind 'palee' (.palee, dijawab Palee)
+// atau 'claryn' (chat owner PC langsung, dijawab Claryn).
 // Menulis request JSON ke src/database/chat-requests/.
 // Teks pertanyaan DITULIS APA ADANYA — worker terjadwal (cron
 // palee-chat-worker) yang menjawab langsung sebagai Palee (Muse),
@@ -33,7 +34,8 @@ function countPending(from) {
 
 // Tulis request ke antrean.
 // Kembalikan { ok: true, id } atau { ok: false, reason: 'empty'|'long'|'full' }.
-function enqueue({ from, text, senderNumber, senderName, isOwner, isGroup, groupName }) {
+function enqueue({ from, text, senderNumber, senderName, isOwner, isGroup, groupName, kind }) {
+  const reqKind = kind === 'claryn' ? 'claryn' : 'palee';
   const t = String(text || '').trim();
   if (!t) return { ok: false, reason: 'empty' };
   if (t.length > MAX_TEXT) return { ok: false, reason: 'long' };
@@ -51,7 +53,7 @@ function enqueue({ from, text, senderNumber, senderName, isOwner, isGroup, group
     groupName: groupName || '',
     createdAt: Date.now(),
     tries: 0,
-    kind: 'palee',
+    kind: reqKind,
   };
   fs.writeFileSync(path.join(REQ_DIR, `${id}.json`), JSON.stringify(req, null, 2));
   return { ok: true, id };
