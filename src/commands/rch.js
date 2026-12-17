@@ -13,15 +13,15 @@ const RCH_CACHE_DIR = path.join(__dirname, '.cache')
 const RCH_STATE_FILE = path.join(RCH_CACHE_DIR, 'rch_vip_state.json')
 const RCH_LINK_REGEX = /(?:https?:\/\/)?(?:www\.)?whatsapp\.com\/channel\/([A-Za-z0-9_-]+)\/(\d+)/i
 const RCH_EMOJI_REGEX = /\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?/gu
-// Kunci API diisi lewat env RCH_API_KEY_* atau state file; jangan hardcode di repo publik
-// Kunci API diisi lewat env RCH_API_KEY_* atau state file; jangan hardcode di repo publik
+// Kunci API diisi lewat env (RCH_API_KEY_1..5, RCH_FIREBASE_API_KEY) atau state file lokal.
+// Jangan pernah hardcode kunci di repo publik ini.
 const RCH_DEFAULT_KEYS = [
-  { name: 'VIP-G3FA579P', apiKey: "", domain: 'https://berrymodapk.com' },
-  { name: 'VIP-VIP-D68J', apiKey: "", domain: 'https://reactv2.zfile.web.id' },
-  { name: 'VIP-D68JICP0', apiKey: "", domain: 'https://api.rech.v2.zfile.web.id' },
-  { name: 'VIP-H9PQGDBA', apiKey: "", domain: 'https://anzzmodsofficial.edgeone.dev/reaction/wa' },
-  { name: 'VIP-SYNOZG8C', apiKey: "", domain: 'https://reactionwa.online' }
-]
+  { name: 'VIP-G3FA579P', apiKey: process.env.RCH_API_KEY_1 || "", domain: 'https://berrymodapk.com' },
+  { name: 'VIP-VIP-D68J', apiKey: process.env.RCH_API_KEY_2 || "", domain: 'https://reactv2.zfile.web.id' },
+  { name: 'VIP-D68JICP0', apiKey: process.env.RCH_API_KEY_3 || "", domain: 'https://api.rech.v2.zfile.web.id' },
+  { name: 'VIP-H9PQGDBA', apiKey: process.env.RCH_API_KEY_4 || "", domain: 'https://anzzmodsofficial.edgeone.dev/reaction/wa' },
+  { name: 'VIP-SYNOZG8C', apiKey: process.env.RCH_API_KEY_5 || "", domain: 'https://reactionwa.online' }
+].filter((k) => k.apiKey)
 
 // ============================================================
 // HELPERS
