@@ -2,41 +2,35 @@
   <img src="assets/logo.png" width="180" alt="Logo CLARYN, gelembung chat hijau dengan wajah robot">
 </p>
 
-# 🚀 Nexus WhatsApp Bot (Overpowered & Ultra Fast)
+# CLARYN, Bot WhatsApp untuk Kelas dan Grup
 
 <p align="center">
   <a href="https://github.com/rsvmusabb/dhoells-wabot/actions/workflows/ci.yml"><img src="https://github.com/rsvmusabb/dhoells-wabot/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E" alt="JavaScript">
   <img src="https://img.shields.io/github/v/release/rsvmusabb/dhoells-wabot" alt="Release">
-  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome">
-  <img src="https://img.shields.io/github/last-commit/rsvmusabb/dhoells-wabot" alt="Last commit">
-  <img src="https://img.shields.io/github/repo-size/rsvmusabb/dhoells-wabot" alt="Repo size">
   <img src="https://img.shields.io/github/license/rsvmusabb/dhoells-wabot" alt="Lisensi MIT">
 </p>
 
 <p align="center"><i>Pairing code · Gemini Vision multimodal · Neural TTS · RPG dan ekonomi koin · 40 perintah · Jadwal kuliah Gunadarma</i></p>
 
-<p align="center"><img src="https://skillicons.dev/icons?i=js,nodejs,sqlite,github,md" alt="Tech"></p>
+CLARYN adalah bot WhatsApp berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Code** (tanpa perlu scan QR dari kamera), arsitektur modular, dan integrasi jadwal perkuliahan lengkap untuk kelas **2IA13**, **2IA14**, dan **2IA15** (Semester Ganjil PTA 2026/2027).
 
-WhatsApp Bot modern berbasis `@whiskeysockets/baileys` dengan fitur **Pairing Code** (tanpa perlu scan QR dari kamera), arsitektur modular, dan integrasi jadwal perkuliahan lengkap untuk kelas **2IA13**, **2IA14**, dan **2IA15** (Semester Ganjil PTA 2026/2027).
+Di balik menu titik ada 40 perintah modular: jadwal kuliah, AI Gemini yang bisa membaca gambar dan membalas voice note, ekonomi koin dan permainan RPG, pembuat stiker, tempmail, sampai downloader media. Datanya tersimpan rapi di SQLite WAL, jadi bot tetap gesit walau dipakai ramai di grup.
 
-Bot ini bernama **CLARYN**. Di balik menu titik ada 40 perintah modular: jadwal kuliah, AI Gemini yang bisa membaca gambar dan membalas voice note, ekonomi koin dan permainan RPG, pembuat stiker, tempmail, sampai downloader media. Datanya tersimpan rapi di SQLite WAL, jadi bot tetap gesit walau dipakai ramai ramai di grup.
-
-## 📱 Konfigurasi Bot
+## Konfigurasi
 - **Nomor Bot:** `0895xxxxxxxx` (diatur di env `BOTWA_BOT_NUMBER`)
 - **Prefix:** `.` (titik)
 - **Shortcut Menu:** Cukup ketik `.` (titik saja) atau `.menu`
 
 ---
 
-## ⚡ Fitur Unggulan
+## Fitur
 1. **Pairing Code WhatsApp Otomatis**
-   - Tidak perlu repot scan QR code menggunakan kamera HP lain.
-   - Bot otomatis merequest Pairing Code 8 digit langsung di terminal console.
+   - Tidak perlu scan QR code memakai kamera HP lain.
+   - Bot meminta pairing code 8 digit dan menampilkannya di terminal.
 2. **Mesin Jadwal Multi Kelas**
    - Database lengkap perkuliahan **2IA13**, **2IA14**, dan **2IA15**.
    - Mendukung filter hari: `.jadwal 2ia13 senin`, `.jadwal 2ia14 rabu`, dll.
-   - Filter cerdas berbasis waktu: `.jadwal 2ia13 hari ini`, `.jadwal 2ia15 besok`.
+   - Filter berbasis waktu: `.jadwal 2ia13 hari ini`, `.jadwal 2ia15 besok`.
    - Konversi shift jam perkuliahan Gunadarma (Shift 1 s/d 10).
 3. **Sistem Performa & Monitoring**
    - Cek kecepatan respons (`.ping`), pemakaian RAM, dan info sistem.
@@ -49,7 +43,7 @@ Bot ini bernama **CLARYN**. Di balik menu titik ada 40 perintah modular: jadwal 
 
 ---
 
-## 🛠️ Cara Menjalankan Bot
+## Cara Menjalankan
 
 1. Buka Terminal / PowerShell di folder proyek:
    ```bash
@@ -69,16 +63,16 @@ Bot ini bernama **CLARYN**. Di balik menu titik ada 40 perintah modular: jadwal 
    ```text
    KODE: >>> ABCD-1234 <<<
    ```
-5. Buka WhatsApp di HP Anda (nomor bot):
+5. Buka WhatsApp di HP kamu (nomor bot):
    - Masuk ke **Setelan / Settings** > **Perangkat Tertaut (Linked Devices)**.
    - Tekan **Tautkan Perangkat (Link a Device)**.
    - Pilih opsi **"Tautkan dengan nomor telepon saja" (Link with phone number instead)**.
    - Masukkan kode 8 digit yang muncul di terminal.
-6. Selesai! Bot akan tersambung (`ONLINE & READY 🟢`).
+6. Selesai. Terminal menampilkan `ONLINE & READY` dan bot siap menerima perintah.
 
 ---
 
-## 📋 Daftar Perintah (Commands)
+## Daftar Perintah
 
 | Perintah | Deskripsi |
 | :--- | :--- |
@@ -98,13 +92,13 @@ Bot ini bernama **CLARYN**. Di balik menu titik ada 40 perintah modular: jadwal 
 | `.jadwal jam` | Menampilkan tabel konversi jam shift kuliah (1 sampai 10) |
 | `.link` / `.links` | Menampilkan kumpulan link resmi website Gunadarma & grup WA |
 | `.link grup` | Link undangan bergabung ke grup WhatsApp |
-| `.tempmail` | Buat email baru + password super kuat / cek status aktif |
-| `.tempmail new` | Generate alamat email sementara baru + password super kuat |
-| `.tempmail pass` | Generate password super kuat baru untuk akun aktif |
+| `.tempmail` | Buat email baru + password kuat / cek status aktif |
+| `.tempmail new` | Generate alamat email sementara baru + password kuat |
+| `.tempmail pass` | Generate password kuat baru untuk akun aktif |
 | `.tempmail inbox` | Cek pesan & kode OTP masuk di kotak masuk |
 | `.tempmail read <nomor/id>` | Baca detail isi pesan & OTP (contoh: `.tempmail read 1`) |
 | `.tempmail delete` | Hapus sesi email sementara aktif |
-| `.pw [panjang]` / `.password` | Generator password super kuat CSPRNG (12 sampai 64 karakter) |
+| `.pw [panjang]` / `.password` | Generator password kuat CSPRNG (12 sampai 64 karakter) |
 | `.tagall <pesan>` | *(Khusus Grup)* Mention seluruh anggota grup dengan pesan pengumuman |
 | `.infogrup` | *(Khusus Grup)* Menampilkan detail anggota, admin, & status bot |
 | `.lagu` / `.play` | Memutar lagu tema Claryn (`yapping.mp3`) |
@@ -114,7 +108,7 @@ Bot ini bernama **CLARYN**. Di balik menu titik ada 40 perintah modular: jadwal 
 
 ---
 
-## 📂 Struktur Direktori
+## Struktur Direktori
 
 ```text
 c:\BOTWATSAP\
